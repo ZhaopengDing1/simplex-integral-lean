@@ -1,0 +1,20 @@
+name = "simplex_theorem2"
+version = "1.0.0"
+defaultTargets = ["Theorem2"]
+
+[leanOptions]
+warningAsError = true
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.24.0"
+
+[[lean_lib]]
+name = "Theorem2"
+roots = [
+  "ExpSpacing", "Lemma5", "Regularity", "Dilation", "Layer", "ProductLaw",
+  "Lemma6", "Lift", "Tail", "BlockLaw", "Step", "LogStep", "Lemma7",
+  "Triangles", "Blocks8", "Budget", "Weights8", "Marginal8", "Estimates",
+  "Dual8", "BlockSpec", "Lemma8", "Theorem2"
+]

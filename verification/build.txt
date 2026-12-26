@@ -1,0 +1,98 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Lake version 5.0.0-src+797c613 (Lean version 4.24.0)
+Clean build: no local project artifacts retained.
+Using a local Lake package map with prepared dependencies.
+=== lake --no-ansi --wfail build Theorem2 ===
+✔ [2613/2637] Built Lemma5 (7.0s)
+✔ [2615/2637] Built Dilation (7.6s)
+✔ [2616/2637] Built ExpSpacing (10s)
+✔ [2617/2637] Built Triangles (4.5s)
+✔ [2618/2637] Built LogStep (6.4s)
+✔ [2619/2637] Built Lift (4.5s)
+✔ [2620/2637] Built Regularity (6.2s)
+✔ [2621/2637] Built ProductLaw (6.1s)
+✔ [2622/2637] Built Layer (7.7s)
+✔ [2623/2637] Built Weights8 (6.5s)
+✔ [2624/2637] Built BlockLaw (6.2s)
+✔ [2625/2637] Built Blocks8 (5.4s)
+✔ [2626/2637] Built Budget (6.4s)
+✔ [2627/2637] Built Estimates (11s)
+✔ [2628/2637] Built Tail (6.9s)
+✔ [2629/2637] Built Lemma6 (6.8s)
+✔ [2630/2637] Built Marginal8 (6.8s)
+✔ [2631/2637] Built Step (6.7s)
+✔ [2632/2637] Built Dual8 (5.0s)
+✔ [2633/2637] Built Lemma7 (6.3s)
+✔ [2634/2637] Built BlockSpec (6.0s)
+✔ [2635/2637] Built Lemma8 (6.9s)
+ℹ [2636/2637] Built Theorem2 (17s)
+info: Theorem2.lean:194:0: 'SimplexLP.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theorem2.lean:195:0: 'SimplexLP.theorem2_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Theorem2.lean:196:0: 'SimplexLP.theorem2_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2637 jobs).
+=== lake env lean -DwarningAsError=true Examples.lean ===
+PASS Examples.lean
+=== lake env lean -DwarningAsError=true Verify.lean ===
+ExpSpacing.lemma1.{u_1} {Ω : Type u_1} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure μ] {n : ℕ} (Z : Fin (n + 1) → Ω → ℝ) (hZ : ∀ (i : Fin (n + 1)), Measurable (Z i))
+  (hInd : ProbabilityTheory.iIndepFun Z μ)
+  (hExp : ∀ (i : Fin (n + 1)), MeasureTheory.Measure.map (Z i) μ = ProbabilityTheory.expMeasure 1) :
+  have z := fun ω i => Z i ω;
+  have M := fun ω => ExpSpacing.smallest (z ω);
+  have W := fun i ω => ExpSpacing.residual (z ω) i;
+  have U := fun r ω => ExpSpacing.rankVal (z ω) r;
+  (MeasureTheory.Integrable M μ ∧ ∫ (ω : Ω), M ω ∂μ = 1 / (↑n + 1)) ∧
+    ((∀ (i : Fin n), Measurable (W i)) ∧
+        ProbabilityTheory.iIndepFun W μ ∧
+          ∀ (i : Fin n), MeasureTheory.Measure.map (W i) μ = ProbabilityTheory.expMeasure 1) ∧
+      ∀ (r : ℕ),
+        1 ≤ r →
+          r ≤ n + 1 →
+            MeasureTheory.Integrable (fun ω => U r ω - U (r + 1) ω) μ ∧ ∫ (ω : Ω), U r ω - U (r + 1) ω ∂μ = 1 / ↑r
+SimplexLP.lemma5 {n : ℕ} (x : Fin n → ℝ) (hx : ∀ (i : Fin n), 0 ≤ x i) :
+  IsLeast (SimplexLP.cost '' SimplexLP.covering x) (SimplexLP.psi x)
+SimplexLP.lemma6.{u_1} {n : ℕ} {Ω : Type u_1} [MeasurableSpace Ω] {P : MeasureTheory.Measure Ω}
+  [MeasureTheory.IsProbabilityMeasure P] {Y : Fin n → Ω → ℝ} (hY : ∀ (i : Fin n), Measurable (Y i))
+  (hind : ProbabilityTheory.iIndepFun Y P)
+  (hlaw : ∀ (i : Fin n), MeasureTheory.Measure.map (Y i) P = ProbabilityTheory.expMeasure 1) :
+  ↑(n + 1).factorial * ∫ (x : Fin n → ℝ) in SimplexLP.simplex n 1, SimplexLP.psi x =
+    ∫ (ω : Ω), SimplexLP.psi fun i => Y i ω ∂P
+SimplexLP.lemma7 :
+  StrictAntiOn (fun n => SimplexLP.psiMean n - 2 * Real.log ↑n) (Set.Ici 1) ∧
+    (∀ (n : ℕ), 1 ≤ n → SimplexLP.psiMean n ≤ 1 + 2 * Real.log ↑n) ∧
+      ∀ (n : ℕ), 2 ≤ n → SimplexLP.psiMean n < 1 + 2 * Real.log ↑n
+SimplexLP.lemma8 {n : ℕ} (hn : 1 ≤ n) : SimplexLP.psiMean n ≥ 2 * Real.log ↑n - SimplexLP.C₀
+SimplexLP.theorem2 :
+  ∃ C ∈ Set.Icc (-SimplexLP.C₀) 1,
+    (∃ ε,
+        (ε =o[Filter.atTop] fun x => 1) ∧
+          ∀ (n : ℕ),
+            1 ≤ n →
+              ↑(n + 1).factorial / ↑n * ∫ (x : Fin n → ℝ) in SimplexLP.simplex n 1, SimplexLP.psi x =
+                (2 * Real.log ↑n + C + ε n) / ↑n) ∧
+      Asymptotics.IsEquivalent Filter.atTop
+        (fun n => ↑(n + 1).factorial / ↑n * ∫ (x : Fin n → ℝ) in SimplexLP.simplex n 1, SimplexLP.psi x) fun n =>
+        2 * Real.log ↑n / ↑n
+'ExpSpacing.lemma1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplexLP.lemma5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplexLP.lemma6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplexLP.lemma7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplexLP.lemma8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplexLP.theorem2' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ExpSpacing.lemma1  [propext, Classical.choice, Quot.sound]
+PASS SimplexLP.lemma5  [propext, Classical.choice, Quot.sound]
+PASS SimplexLP.lemma6  [propext, Classical.choice, Quot.sound]
+PASS SimplexLP.lemma7  [propext, Classical.choice, Quot.sound]
+PASS SimplexLP.lemma8  [propext, Classical.choice, Quot.sound]
+PASS SimplexLP.theorem2  [propext, Classical.choice, Quot.sound]
+PASS SimplexLP.lemma5_explicit  [propext, Classical.choice, Quot.sound]
+PASS SimplexLP.lemma6_product  [propext, Classical.choice, Quot.sound]
+PASS SimplexLP.lemma7_iid  [propext, Classical.choice, Quot.sound]
+PASS SimplexLP.lemma7_upper  [propext, Classical.choice, Quot.sound]
+PASS SimplexLP.lemma8_lower  [propext, Classical.choice, Quot.sound]
+PASS SimplexLP.simplexTerm_littleO  [propext, Classical.choice, Quot.sound]
+PASS SimplexLP.theorem2_ratio  [propext, Classical.choice, Quot.sound]
+PASS SimplexLP.theorem2_unique  [propext, Classical.choice, Quot.sound]
+Axiom audit passed for 14 theorems.
+PASS Verify.lean
+Build, examples, and axiom audit passed.
